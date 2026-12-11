@@ -24,21 +24,20 @@
 
 __docformat__ = 'reStructuredText'
 
-#
-# noinspection PyUnusedImports
-import grequests  # Monkey patches ssl before import of requests.
 import logging
 import re
-import requests  # Must be imported after grequests due to ssl monkey patch.
 import sys
 
 from datetime import timedelta
 from importlib.resources import files as get_resource_files
 
-from volttron.client.logs import  setup_logging
+# Importing volttron.client applies VOLTTRON's gevent patches (ssl among them), so it comes before requests.
+from volttron.client.logs import setup_logging
 from volttron.utils import jsonapi, load_config, update_kwargs_with_config, vip_main
 
 from volttron.weather.base import BaseWeatherAgent, doc_inherit
+
+import requests
 
 __version__ = "2.0.0"
 
